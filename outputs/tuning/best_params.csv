@@ -1,0 +1,8 @@
+model,param,value,auc
+CART,cp; depth; min_n,0.0001; 10; 30,0.781965800681205
+EN,penalty; mixture,0.0013895; 0.25,0.821920303980966
+KNN,k,100,0.80827589876242
+SVM,cost,10,0.822240023915812
+RF,mtry; min_n,3; 10,0.812437035064319
+MLP,units; decay,8; 1e-02,0.828876033750619
+XGB,trees; depth; lr; min_n; gamma; subsample; mtry,539; 6; 0.013; 7; 0.306; 0.56; 14,0.830952508566268

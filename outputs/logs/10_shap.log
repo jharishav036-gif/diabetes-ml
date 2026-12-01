@@ -1,0 +1,16 @@
+00_setup.R loaded. PROJ = /home/z/my-project/diabetes-ml | SEED = 20251201 | THREADS = 2
+10_shap: RF permutation importance 21/21 (Income)
+10_shap: top features by mean |SHAP|:
+                 feature mean_abs_shap
+                  <char>         <num>
+ 1:              GenHlth    0.63046733
+ 2:               HighBP    0.48721655
+ 3:                  BMI    0.39608674
+ 4:                  Age    0.38692531
+ 5:             HighChol    0.28494093
+ 6:               Income    0.12554355
+ 7:                  Sex    0.11395405
+ 8: HeartDiseaseorAttack    0.06584932
+ 9:             DiffWalk    0.05723474
+10:            CholCheck    0.05653529
+10_shap.R done.

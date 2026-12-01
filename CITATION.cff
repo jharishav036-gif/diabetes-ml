@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Diabetes risk prediction from CDC BRFSS 2015 health indicators: hybrid stacked ensemble with rigorous validation (reproducible analysis pipeline)"
+type: software
+authors:
+  - family-names: Jha
+    given-names: Rishav
+    affiliation: Faculty of Science, Technology and Engineering, MIT Campus, Rajarshi Janak University, Janakpurdhan, Nepal
+  - family-names: Sahani
+    given-names: Suresh Kumar
+    email: sureshsahani54@gmail.com
+    affiliation: Faculty of Science, Technology and Engineering, MIT Campus, Rajarshi Janak University, Janakpurdhan, Nepal
+  - family-names: Sahani
+    given-names: Kameshwar
+    affiliation: Faculty of Civil Engineering, Kathmandu University, Dhulikhel, Nepal
+repository-code: "https://github.com/<org>/diabetes-ml-brfss2015"
+abstract: >-
+  Reproducible R pipeline comparing eight machine-learning learners and a
+  hybrid stacked ensemble for predicting diabetes/prediabetes risk in 253,680
+  adults from the 2015 CDC Behavioral Risk Factor Surveillance System.
+  Includes repeated cross-validation, held-out test evaluation, 1,000-replicate
+  bootstrap confidence intervals, DeLong tests, calibration analysis,
+  decision-curve analysis, subgroup equity analyses, and SHAP interpretation.
+keywords:
+  - diabetes
+  - machine learning
+  - stacked generalization
+  - ensemble learning
+  - BRFSS
+  - prediction model
+  - calibration
+  - SHAP
+license: MIT

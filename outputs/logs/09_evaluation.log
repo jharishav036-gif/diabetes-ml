@@ -1,0 +1,32 @@
+00_setup.R loaded. PROJ = /home/z/my-project/diabetes-ml | SEED = 20251201 | THREADS = 2
+09_eval: QA checks passed (max |dAUC| = 0.00e+00).
+09_eval: running 1000 bootstrap replicates (paired)...
+  resuming bootstrap from replicate 1001
+Warning in roc.default(y, P[[m]], levels = c(0, 1), direction = "<", quiet = TRUE) :
+  Deprecated use a matrix as predictor. Unexpected results may be produced, please pass a numeric vector.
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning: 'newdata' had 200 rows but variables found have 20000 rows
+Warning in roc.default(y, P[[m]], levels = c(0, 1), direction = "<", quiet = TRUE) :
+  Deprecated use a matrix as predictor. Unexpected results may be produced, please pass a numeric vector.
+09_eval: test-set results (n = 76105):
+     model       auc avg_precision      brier scaled_brier calib_slope
+    <char>     <num>         <num>      <num>        <num>       <num>
+ 1:    XGB 0.8303914     0.4345278 0.09642432    0.1959273   1.0065802
+ 2: STACKp 0.8299240     0.4335104 0.09650310    0.1952704   0.9972309
+ 3:    MLP 0.8296918     0.4299304 0.13982647   -0.1659989   3.4042801
+ 4:  MEAN3 0.8294254     0.4301045 0.10173992    0.1516010   1.6695647
+ 5:  WMEAN 0.8270189     0.4250720 0.09813877    0.1816307   1.3663194
+ 6:  MEAN7 0.8269405     0.4249839 0.09810960    0.1818740   1.3608336
+ 7:  STACK 0.8266347     0.4281871 0.09798211    0.1829370   0.9904985
+ 8:    SVM 0.8223386     0.4064660 0.09916097    0.1731066   1.0013507
+ 9:     LR 0.8219314     0.4061799 0.09895567    0.1748186   1.0004247
+10:     EN 0.8219286     0.4063420 0.09891975    0.1751181   1.0170988
+11:     RF 0.8146707     0.4132054 0.09977502    0.1679861   0.3582021
+12:    KNN 0.8081685     0.3939116 0.10056284    0.1614166   0.8582628
+13:   CART 0.7411982     0.3599799 0.10412846    0.1316832   0.9729018
+09_evaluation.R done.

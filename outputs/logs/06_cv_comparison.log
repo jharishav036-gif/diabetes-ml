@@ -1,0 +1,20 @@
+00_setup.R loaded. PROJ = /home/z/my-project/diabetes-ml | SEED = 20251201 | THREADS = 2
+06_cv: repeat 1 already complete; skipping.
+06_cv: repeat 2 already complete; skipping.
+06_cv: repeat 3/3 (177575 rows, prevalence 0.139)
+  fold  8 done in 159s.
+  fold  9 done in 162s.
+  fold 10 done in 157s.
+06_cv: repeat 3 assembled.
+06_cv: cross-validation summary (mean over 30 folds):
+    model  mean_auc      sd_auc   mean_ap       sd_ap mean_brier     sd_brier                           model_name
+   <char>     <num>       <num>     <num>       <num>      <num>        <num>                               <char>
+1:    XGB 0.8310181 0.004510826 0.4362387 0.010256360 0.09645877 0.0009067914                              XGBoost
+2:    MLP 0.8288518 0.004524865 0.4296896 0.009942945 0.13988873 0.0004437590 Neural network (single hidden layer)
+3:    SVM 0.8222353 0.004894382 0.4043909 0.010556755 0.09938322 0.0010383846            Linear SVM (Platt-scaled)
+4:     EN 0.8219417 0.004617230 0.4048695 0.010294106 0.09909151 0.0009753243      Elastic-net logistic regression
+5:     LR 0.8218837 0.004599659 0.4046850 0.010248052 0.09913267 0.0009866142                  Logistic regression
+6:     RF 0.8138258 0.004795831 0.4163450 0.010073319 0.09984434 0.0009033636                        Random forest
+7:    KNN 0.8081089 0.004717016 0.3920888 0.010699245 0.10064177 0.0007308669                 k-nearest neighbours
+8:   CART 0.7552137 0.020348104 0.3751780 0.012013784 0.10297031 0.0012375309                  Classification tree
+06_cv_comparison.R done.

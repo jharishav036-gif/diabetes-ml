@@ -1,0 +1,10 @@
+# Large regenerable artifacts (rebuild with Rscript run_all.R)
+outputs/test/final_models.rds
+outputs/stack/stack_objects.rds
+outputs/shap/xgb_booster.rds
+outputs/cv/parts/
+outputs/cv/oof_rep*.rds
+.Rproj.user
+.Rhistory
+.RData
+renv/library/

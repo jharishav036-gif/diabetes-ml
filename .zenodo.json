@@ -1,0 +1,36 @@
+{
+  "title": "Diabetes risk prediction from CDC BRFSS 2015 health indicators: hybrid stacked ensemble with rigorous validation (reproducible analysis pipeline)",
+  "description": "<p>Reproducible R pipeline accompanying the manuscript by Jha, Sahani and Sahani. Compares eight machine-learning learners (logistic regression, elastic net, k-nearest neighbours, linear SVM with Platt scaling, classification tree, random forest, XGBoost, single-hidden-layer neural network) with a hybrid stacked ensemble for predicting diabetes/prediabetes risk in 253,680 adults from the 2015 CDC Behavioral Risk Factor Surveillance System (UCI ML Repository dataset 891).</p><p>The pipeline implements: fixed stratified 70/30 train-test split; 5-fold cross-validated hyperparameter tuning; 10-fold cross-validation repeated 3 times on identical saved folds; out-of-fold stacked generalization; 1,000-replicate bootstrap confidence intervals; DeLong tests; calibration analysis (Brier, scaled Brier, calibration curves, intercept/slope); decision-curve analysis; subgroup equity analyses (sex, age, income, education); and model interpretation via exact TreeSHAP, SHAP interactions and permutation importance.</p>",
+  "creators": [
+    {
+      "name": "Jha, Rishav",
+      "affiliation": "Faculty of Science, Technology and Engineering, MIT Campus, Rajarshi Janak University, Janakpurdhan, Nepal"
+    },
+    {
+      "name": "Sahani, Suresh Kumar",
+      "affiliation": "Faculty of Science, Technology and Engineering, MIT Campus, Rajarshi Janak University, Janakpurdhan, Nepal"
+    },
+    {
+      "name": "Sahani, Kameshwar",
+      "affiliation": "Faculty of Civil Engineering, Kathmandu University, Dhulikhel, Nepal"
+    }
+  ],
+  "keywords": [
+    "diabetes",
+    "machine learning",
+    "stacked generalization",
+    "ensemble learning",
+    "BRFSS",
+    "prediction model",
+    "calibration",
+    "SHAP",
+    "reproducible research"
+  ],
+  "license": {
+    "id": "MIT"
+  },
+  "access_right": "open",
+  "upload_type": "software",
+  "language": "eng",
+  "notes": "The bundled dataset (data/raw) is the CDC BRFSS 2015 extract published by A. Teboul (Kaggle) and the UCI Machine Learning Repository (ID 891, CC BY 4.0); the underlying BRFSS survey is US public domain. The dataset is redistributed unmodified with checksums and attribution."
+}

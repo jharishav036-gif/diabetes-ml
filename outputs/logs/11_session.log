@@ -1,0 +1,16 @@
+00_setup.R loaded. PROJ = /home/z/my-project/diabetes-ml | SEED = 20251201 | THREADS = 2
+11_session: stage timings (seconds):
+                  stage elapsed_secs                                                       detail
+                 <char>        <num>                                                       <char>
+ 1:             01_data         7.98                               data load, verification, audit
+ 2:           02_splits         0.44                                  train/test split + fold IDs
+ 3: 03_tune_glmnet_cart       237.06                                             EN + CART tuning
+ 4:     04_tune_knn_svm       168.79                                             KNN + SVM tuning
+ 5:     04_tune_knn_svm         8.64                                             KNN + SVM tuning
+ 6:  05_tune_rf_mlp_xgb         1.43                                        RF + MLP + XGB tuning
+ 7:    06_cv_comparison       485.27                                 3 reps x 10 folds x 8 models
+ 8:         07_stacking        31.77                              stack construction + thresholds
+ 9:        08_final_fit       438.17                              final fits on full training set
+10:       09_evaluation       150.04 test metrics, bootstrap, DeLong, calibration, DCA, subgroups
+11:             10_shap       178.25                            TreeSHAP + permutation importance
+11_session.R done.

@@ -1,0 +1,9 @@
+model,fit_secs
+LR,1.6
+EN,2.5
+KNN,72.5
+SVM,2
+CART,17.8
+RF,218.3
+XGB,15.7
+MLP,49.5

@@ -1,0 +1,10 @@
+00_setup.R loaded. PROJ = /home/z/my-project/diabetes-ml | SEED = 20251201 | THREADS = 2
+  final LR   test AUC = 0.8219
+  final EN   test AUC = 0.8219
+  final KNN  test AUC = 0.8082
+  final SVM  test AUC = 0.8223
+  final CART test AUC = 0.7412
+  final RF   test AUC = 0.8147
+  final XGB  test AUC = 0.8304
+  final MLP  test AUC = 0.8297
+08_final_fit.R done.

@@ -1,0 +1,8 @@
+00_setup.R loaded. PROJ = /home/z/my-project/diabetes-ml | SEED = 20251201 | THREADS = 2
+04_tune SVM: fold 1 done (2s)
+04_tune SVM: fold 2 done (4s)
+04_tune SVM: fold 3 done (5s)
+04_tune SVM: fold 4 done (7s)
+04_tune SVM: fold 5 done (9s)
+04_tune: SVM best cost = 10 (AUC 0.8222)
+04_tune_knn_svm.R done.

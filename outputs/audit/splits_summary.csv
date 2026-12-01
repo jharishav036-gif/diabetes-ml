@@ -1,0 +1,5 @@
+split,n,prevalence,detail
+train,177575,0.139332676333944,70% stratified
+test,76105,0.139333815123842,30% stratified
+fold_tuning,5,,"5 folds, 1 repeat"
+fold_cv,532725,,10 folds x 3 repeats

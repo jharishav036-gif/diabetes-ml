@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* PLOS Fig 1 - study workflow, phased vertical (Layout C).
+     Canvas 1275 css px = 4.25 in at 300 dpi; 1 pt = 4.167 px.
+     Min font 34 px = 8.2 pt at final size. Height budget <= 2250 px. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1275px;
+    font-family: 'Liberation Sans', Arial, sans-serif;
+    background: #FFFFFF;
+    color: #111827;
+    padding: 18px 22px 20px 22px;
+  }
+  .phase {
+    border: 1.5px solid #D7DFE9;
+    border-radius: 9px;
+    background: #F8FAFC;
+    padding: 9px 12px 10px 12px;
+  }
+  .phase-head {
+    display: flex; align-items: baseline; gap: 11px;
+    padding-bottom: 6px; margin-bottom: 8px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .phase-num {
+    font-size: 33px; font-weight: 700; color: #FFFFFF;
+    background: var(--c); border-radius: 5px;
+    padding: 1px 11px 2px 11px; letter-spacing: 0.5px;
+  }
+  .phase-title { font-size: 42px; font-weight: 700; color: #0F172A; }
+  .phase-sub  { font-size: 34px; color: #64748B; margin-left: auto;
+                text-align: right; line-height: 1.15; }
+  .row { display: flex; gap: 10px; }
+  .row + .row { margin-top: 8px; }
+  .chip {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1.2px solid #D7DFE9;
+    border-left: 4px solid var(--c);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 34px; line-height: 1.30; color: #1F2937;
+  }
+  .chip b { color: #0F172A; }
+  .chip .dim { color: #64748B; }
+  .arrow {
+    display: flex; justify-content: center; align-items: center;
+    height: 34px; color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PHASE 1 -->
+  <div class="phase" style="--c:#1E3A5F">
+    <div class="phase-head">
+      <div class="phase-num">1</div>
+      <div class="phase-title">Data source and audit</div>
+      <div class="phase-sub">cross-sectional survey</div>
+    </div>
+    <div class="row">
+      <div class="chip"><b>CDC BRFSS 2015</b> — telephone survey of US adults (50 states, DC, territories); obtained from UCI ML Repository <span class="dim">(ID 891, CC BY 4.0)</span>, integrity fixed by SHA-256</div>
+      <div class="chip"><b>Cohort</b> — 253,680 adults, 21 survey predictors; outcome: diabetes or prediabetes <span class="dim">(13.93%)</span>; 0 missing values, all range checks passed; 24,206 coincident duplicate rows retained as distinct respondents</div>
+    </div>
+  </div>
+
+  <div class="arrow"><svg width="28" height="30" viewBox="0 0 28 30"><path d="M14 0 v18 M6 13 l8 11 8-11" fill="none" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase" style="--c:#2A4A73">
+    <div class="phase-head">
+      <div class="phase-num">2</div>
+      <div class="phase-title">Data partitioning</div>
+      <div class="phase-sub">stratified by outcome</div>
+    </div>
+    <div class="row">
+      <div class="chip"><b>Derivation set — 70%</b> (n = 177,575): hyperparameter tuning on 5-fold CV; model comparison on 10-fold &times; 3-repeat CV <span class="dim">(30 folds)</span></div>
+      <div class="chip"><b>Held-out test set — 30%</b> (n = 76,105): evaluated once, after all selection, tuning and ensemble construction was complete</div>
+    </div>
+  </div>
+
+  <div class="arrow"><svg width="28" height="30" viewBox="0 0 28 30"><path d="M14 0 v18 M6 13 l8 11 8-11" fill="none" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase" style="--c:#355a86">
+    <div class="phase-head">
+      <div class="phase-num">3</div>
+      <div class="phase-title">Base model development</div>
+      <div class="phase-sub">8 learners, tuned on 5-fold CV</div>
+    </div>
+    <div class="row">
+      <div class="chip"><b>Linear</b> — logistic regression; elastic net <span class="dim">(mixture 0.25)</span>; linear SVM with Platt scaling <span class="dim">(cost 10)</span></div>
+      <div class="chip"><b>Non-linear</b> — k-NN <span class="dim">(k = 100)</span>; classification tree; random forest <span class="dim">(mtry 3)</span></div>
+      <div class="chip"><b>Boosted / neural</b> — XGBoost <span class="dim">(539 trees, depth 6, &eta; 0.013, subsample 0.56)</span>; neural net <span class="dim">(8 hidden units)</span></div>
+    </div>
+  </div>
+
+  <div class="arrow"><svg width="28" height="30" viewBox="0 0 28 30"><path d="M14 0 v18 M6 13 l8 11 8-11" fill="none" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- PHASE 4 -->
+  <div class="phase" style="--c:#40699a">
+    <div class="phase-head">
+      <div class="phase-num">4</div>
+      <div class="phase-title">Ensemble construction</div>
+      <div class="phase-sub">derivation set only</div>
+    </div>
+    <div class="row">
+      <div class="chip"><b>Stacked ensemble</b> — out-of-fold predictions of 7 base learners feed a penalised logistic meta-learner</div>
+      <div class="chip"><b>Hybrid variant</b> — the same meta-learner augmented with the 21 raw survey features</div>
+      <div class="chip"><b>References</b> — simple and AUC-weighted averages; leave-one-learner-out ablation of the stack</div>
+    </div>
+  </div>
+
+  <div class="arrow"><svg width="28" height="30" viewBox="0 0 28 30"><path d="M14 0 v18 M6 13 l8 11 8-11" fill="none" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- PHASE 5 -->
+  <div class="phase" style="--c:#4b78ad">
+    <div class="phase-head">
+      <div class="phase-num">5</div>
+      <div class="phase-title">Evaluation and interpretation</div>
+      <div class="phase-sub">test set, TRIPOD+AI-aligned</div>
+    </div>
+    <div class="row">
+      <div class="chip"><b>Discrimination</b> — AUC and average precision, 1,000-replicate bootstrap 95% CIs, pairwise DeLong tests</div>
+      <div class="chip"><b>Calibration</b> — curves, slope, intercept, Brier score, Hosmer-Lemeshow statistic</div>
+      <div class="chip"><b>Utility</b> — decision-curve analysis; Youden-J and 90%-sensitivity operating points</div>
+    </div>
+    <div class="row">
+      <div class="chip"><b>Interpretation</b> — TreeSHAP importance, dependence and interactions; random-forest permutation importance as cross-check</div>
+      <div class="chip"><b>Equity</b> — subgroup AUCs with bootstrap CIs by sex, age, income and education</div>
+      <div class="chip"><b>Reproducibility</b> — fixed seeds, renv-pinned R 4.5.3 pipeline, code and data released</div>
+    </div>
+  </div>
+
+</body>
+</html>

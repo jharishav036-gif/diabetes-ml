@@ -1,0 +1,23 @@
+variable,type,description
+Diabetes_binary,outcome,"Diabetes or prediabetes (BRFSS: DIABETE3 recoded); 1 = yes, 0 = no"
+HighBP,binary,Ever told high blood pressure (0/1)
+HighChol,binary,Ever told high blood cholesterol (0/1)
+CholCheck,binary,Cholesterol checked within past 5 years (0/1)
+BMI,continuous,Body mass index (kg/m2)
+Smoker,binary,Smoked at least 100 cigarettes in lifetime (0/1)
+Stroke,binary,Ever told had a stroke (0/1)
+HeartDiseaseorAttack,binary,Ever told had coronary heart disease or myocardial infarction (0/1)
+PhysActivity,binary,"Physical activity in past 30 days, excluding job (0/1)"
+Fruits,binary,Fruit consumed one or more times per day (0/1)
+Veggies,binary,Vegetables consumed one or more times per day (0/1)
+HvyAlcoholConsump,binary,"Heavy alcohol consumption: men >=14/week, women >=7/week (0/1)"
+AnyHealthcare,binary,"Any health care coverage, including insurance (0/1)"
+NoDocbcCost,binary,Needed a doctor in past 12 months but could not afford one (0/1)
+GenHlth,ordinal,General health: 1 = excellent ... 5 = poor
+MentHlth,count,Days of poor mental health in past 30 days (0-30)
+PhysHlth,count,Days of poor physical health in past 30 days (0-30)
+DiffWalk,binary,Serious difficulty walking or climbing stairs (0/1)
+Sex,binary,"Sex: 0 = female, 1 = male"
+Age,ordinal,"Age in 5-year bands: 1 = 18-24, ..., 13 = 80+"
+Education,ordinal,Education: 1 = never attended school ... 6 = college graduate
+Income,ordinal,Household income: 1 = <$10k ... 8 = >=$75k
